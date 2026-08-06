@@ -4,7 +4,7 @@ Transformer-based semantic segmentation (SegFormer-B2, Mask2Former) for marine
 pollutant and sea-surface feature detection on the MADOS Sentinel-2 benchmark,
 extending the LADOS aerial-imagery baseline (Ohaga et al.) to satellite
 multispectral imagery, and benchmarking against the published MariNeXt
-baseline (Kikaki et al., 2024).
+baseline (Kikaki et al., 2024). This research was co-authored with Williams Adaji
 
 ## Overview
 

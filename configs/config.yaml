@@ -1,0 +1,45 @@
+# MADOS oil spill / marine pollutant segmentation — configuration
+
+seed: 42
+
+data:
+  mados_zip_url: "https://zenodo.org/records/10664073/files/MADOS.zip?download=1"
+  root_dir: "./data/MADOS"
+  bands_10m: [492, 559, 665, 833]   # Blue, Green, Red, NIR
+  bands_20m: [704, 783, 865, 1614, 2202]
+  bands_60m: [443]
+  wavelength_tolerance_nm: 5
+  patch_size: 240
+  num_classes: 16                    # 15 MADOS classes + non-annotated background
+  ignore_index: 0
+  nan_strategy: "drop"
+  normalization:
+    mean: [0.0520, 0.0439, 0.0351, 0.0363]   # R, G, B, NIR
+    std:  [0.0268, 0.0285, 0.0286, 0.0537]
+
+model:
+  segformer:
+    checkpoint: "nvidia/mit-b2"
+    in_channels: 4
+  mask2former:
+    checkpoint: "facebook/mask2former-swin-base-IN21k-ade-semantic"
+    in_channels: 4
+
+training:
+  epochs: 40
+  batch_size: 8
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  grad_clip_norm: 1.0
+  segformer:
+    learning_rate: 6.0e-5
+  mask2former:
+    learning_rate: 5.0e-5
+
+augmentation:
+  horizontal_flip_p: 0.5
+  vertical_flip_p: 0.3
+  random_rotate90_p: 0.3
+
+evaluation:
+  exclude_classes: []   # set to [14] to exclude Jellyfish from reported metrics

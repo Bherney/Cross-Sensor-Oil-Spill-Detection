@@ -73,7 +73,7 @@ python -m src.visualization.plots
 |---|---|---|
 | MariNeXt (baseline) | 0.643 | 0.760 |
 | SegFormer-B2 (ours) | 0.726 | 0.807 |
-| Mask2Former (ours) | 0.623 | 0.714 |
+| Mask2Former (ours) | 0.604 | 0.699 |
 
 Full per-class results are in `results/metrics/`.
 
